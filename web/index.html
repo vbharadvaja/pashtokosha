@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>पष्तो देवनागरी कोश · Devanagari Pashto Dictionary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">प</span>
+        <div>
+          <h1 class="brand-title">पष्तो देवनागरी कोश <span class="brand-sep">·</span> Devanagari Pashto Dictionary</h1>
+          <p class="brand-sub" id="datasetMeta">Loading LingDocs dictionary…</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="chip-toggle header-toggle" title="Toggle homorganic nasal assimilation (ङ/ञ/ण/ं · ṅ/ñ/ṇ/ṁ)">
+          <input type="checkbox" id="nasalAssimChk" checked />
+          <span>Nasal Assimilation</span>
+        </label>
+        <button type="button" class="btn btn-ghost" id="scriptGuideBtn" title="View Devanagari Transliteration Guide">
+          Script Guide
+        </button>
+        <button type="button" class="btn btn-ghost" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle Light / Dark Mode">
+          Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="Search and filters">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Devanagari (ख़ुदाय्), Pashto (خدای), Roman (xudāy / pəṣtṓ), or English…  [Press /]"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">✕</button>
+        </div>
+        <button type="button" id="toggleKeypadBtn" class="btn btn-secondary" aria-expanded="false" title="Insert Devanagari and Roman special characters">
+          ⌨ ख़ ग़ ā ɣ ə
+        </button>
+      </div>
+
+      <div id="devanagariKeypad" class="keypad-bar hidden" aria-label="Quick-insert Devanagari and Roman characters">
+        <div class="keypad-group">
+          <span class="keypad-label">Devanagari:</span>
+          <div class="keypad-keys" id="keypadKeys"></div>
+        </div>
+        <div class="keypad-group">
+          <span class="keypad-label">Roman:</span>
+          <div class="keypad-keys" id="romanKeypadKeys"></div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="segmented" role="group" aria-label="Search script mode" id="scriptModeGroup">
+          <button type="button" class="seg-btn active" data-script="all">All Scripts</button>
+          <button type="button" class="seg-btn" data-script="devanagari">Devanagari</button>
+          <button type="button" class="seg-btn" data-script="pashto">Pashto</button>
+          <button type="button" class="seg-btn" data-script="roman">Roman</button>
+          <button type="button" class="seg-btn" data-script="english">English</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Word origin filter" id="originGroup">
+          <button type="button" class="seg-btn active" data-origin="all">All Origins</button>
+          <button type="button" class="seg-btn" data-origin="native">Native Pashto</button>
+          <button type="button" class="seg-btn" data-origin="loan">Perso-Arabic Loans</button>
+        </div>
+
+        <div class="select-filters">
+          <select id="posFilter" class="select-input" aria-label="Filter by part of speech">
+            <option value="all">All Parts of Speech</option>
+            <option value="noun_m">Nouns (Masc.)</option>
+            <option value="noun_f">Nouns (Fem.)</option>
+            <option value="adj">Adjectives</option>
+            <option value="verb_comp">Compound Verbs</option>
+            <option value="verb_trans">Verbs (Transitive)</option>
+            <option value="verb_intrans">Verbs (Intransitive)</option>
+            <option value="adv">Adverbs</option>
+            <option value="pron_adpos">Pronouns &amp; Adpositions</option>
+            <option value="num_interj">Numbers &amp; Interjections</option>
+            <option value="other">Other</option>
+          </select>
+
+          <select id="sortOrder" class="select-input" aria-label="Sort results">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="devanagari">Sort: Devanagari (अ–ह)</option>
+            <option value="roman">Sort: Roman (A–Z)</option>
+            <option value="frequency">Sort: Frequency</option>
+          </select>
+
+          <label class="chip-toggle">
+            <input type="checkbox" id="irregularOnlyChk" />
+            <span>Irregular Stems</span>
+          </label>
+          <label class="chip-toggle">
+            <input type="checkbox" id="commonOnlyChk" />
+            <span>Common Words</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <aside class="results-pane" aria-label="Dictionary entries list">
+        <div class="results-header">
+          <span id="resultsCount">Loading entries…</span>
+          <button type="button" id="resetFiltersBtn" class="link-btn hidden">Reset filters</button>
+        </div>
+        <div id="resultsList" class="results-list" role="listbox" aria-label="Matching entries"></div>
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button type="button" id="loadMoreBtn" class="btn btn-secondary btn-full">Load more entries</button>
+        </div>
+      </aside>
+
+      <section class="detail-pane" id="detailPane" aria-label="Selected entry details">
+        <div class="detail-empty" id="detailEmpty">
+          <div class="detail-empty-card">
+            <p class="dev-hero-sample">पष्तो देवनागरी कोश</p>
+            <h2>Select an entry to explore</h2>
+            <p>
+              Search across Devanagari, Pashto script, ISO 15919 + IPA Romanization, or English.
+              Click any noun, adjective, or verb to view its complete Devanagari inflection or conjugation tables.
+            </p>
+          </div>
+        </div>
+        <div id="detailContent" class="detail-content hidden"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>
+        Lexical data sourced from the
+        <a
+          href="https://git.lingdocs.com/lingdocs/pashto-dictionary-content"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LingDocs Pashto Dictionary</a>
+      </span>
+      <span class="footer-actions">
+        <a
+          class="footer-link"
+          href="./data/pashto_devanagari_dictionary.csv"
+          download="pashto_devanagari_dictionary.csv"
+        >Download CSV</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Script Guide Modal -->
+  <div id="scriptGuideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scriptGuideTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="scriptGuideTitle">Devanagari Pashto Transliteration Guide</h2>
+        <button type="button" class="clear-btn" id="closeGuideBtn" aria-label="Close guide">✕</button>
+      </div>
+      <div class="modal-body" id="scriptGuideBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

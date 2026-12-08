@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated dictionary outputs (built by CI or build_dictionary.py)
+pashto_devanagari_dictionary.csv
+web/data/dictionary.json
+web/data/pashto_devanagari_dictionary.csv
