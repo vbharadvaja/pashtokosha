@@ -11,8 +11,6 @@
   --accent: #c2410c;
   --accent-soft: #ffedd5;
   --accent-text: #9a3412;
-  --native-bg: #ccfbf1;
-  --native-text: #0f766e;
   --loan-bg: #fef3c7;
   --loan-text: #92400e;
   --attested-bg: #e0e7ff;
@@ -38,8 +36,6 @@
   --accent: #fb923c;
   --accent-soft: #431407;
   --accent-text: #fdba74;
-  --native-bg: #042f2e;
-  --native-text: #5eead4;
   --loan-bg: #451a03;
   --loan-text: #fcd34d;
   --attested-bg: #1e1b4b;
@@ -635,11 +631,6 @@ a {
   border-color: var(--border);
 }
 
-.badge-native {
-  background: var(--native-bg);
-  color: var(--native-text);
-}
-
 .badge-loan {
   background: var(--loan-bg);
   color: var(--loan-text);
@@ -1029,79 +1020,21 @@ a {
     align-items: center;
     min-height: 40px;
   }
-}
-
-@media (max-width: 768px) {
-  .top-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-    padding: 0.75rem 0.9rem;
-  }
-
-  .brand {
-    gap: 0.65rem;
-  }
-
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-    font-size: 1.15rem;
-  }
-
-  .brand-title {
-    font-size: 0.98rem;
-  }
-
-  .brand-sub {
-    font-size: 0.75rem;
-  }
-
-  .header-actions {
-    gap: 0.4rem;
-  }
-
-  .header-actions .btn,
-  .header-toggle {
-    min-height: 36px;
-    padding: 0.35rem 0.65rem;
-    font-size: 0.78rem;
-  }
-
-  .search-panel {
-    padding: 0.65rem 0.9rem;
-  }
-
-  .search-row {
-    gap: 0.45rem;
-  }
-
-  .search-input {
-    font-size: 1rem;
-    padding: 0.58rem 2.2rem 0.58rem 2.1rem;
-  }
-
-  .search-icon {
-    left: 0.7rem;
-  }
 
   .mobile-filters-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 40px;
-    flex-shrink: 0;
-  }
-
-  #toggleKeypadBtn {
-    min-height: 40px;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
     flex-shrink: 0;
   }
 
   .filter-row {
     display: none;
-    margin-top: 0.6rem;
-    padding-top: 0.6rem;
+    margin-top: 0.45rem;
+    padding-top: 0.45rem;
     border-top: 1px solid var(--border);
   }
 
@@ -1109,7 +1042,68 @@ a {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    gap: 0.4rem;
+    max-height: 48vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .brand {
     gap: 0.55rem;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 1.05rem;
+    border-radius: 8px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+  }
+
+  .header-actions .btn,
+  .header-toggle {
+    min-height: 32px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.75rem;
+  }
+
+  .search-panel {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .search-row {
+    gap: 0.4rem;
+  }
+
+  .search-input {
+    font-size: 1rem;
+    padding: 0.48rem 2rem 0.48rem 2rem;
+  }
+
+  .search-icon {
+    left: 0.65rem;
+  }
+
+  #toggleKeypadBtn {
+    min-height: 36px;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
+    flex-shrink: 0;
   }
 
   .segmented,
@@ -1130,32 +1124,38 @@ a {
   .tab-btn {
     flex-shrink: 0;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 30px;
+    padding: 0.22rem 0.5rem;
+    font-size: 0.74rem;
     display: inline-flex;
     align-items: center;
   }
 
   .select-filters {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.45rem;
-  }
-
-  .select-input,
-  .select-filters .chip-toggle {
-    min-width: 0;
-    width: 100%;
-    min-height: 38px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
 
   .select-input {
-    font-size: 1rem;
+    flex: 1 1 46%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0.22rem 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .select-filters .chip-toggle {
+    width: auto;
+    min-height: 30px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.74rem;
   }
 
   .key-btn {
-    min-width: 36px;
-    min-height: 36px;
-    padding: 0.25rem 0.5rem;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0.2rem 0.45rem;
     display: inline-grid;
     place-items: center;
   }

@@ -47,7 +47,7 @@ const state = {
   selectedId: null,
   query: "",
   scriptMode: "all",
-  originFilter: "all",
+  includeLoans: true,
   posFilter: "all",
   sortOrder: "relevance",
   irregularOnly: false,
@@ -76,7 +76,6 @@ function entryRom(entry) {
 }
 
 const el = {
-  datasetMeta: document.getElementById("datasetMeta"),
   searchInput: document.getElementById("searchInput"),
   clearSearchBtn: document.getElementById("clearSearchBtn"),
   toggleKeypadBtn: document.getElementById("toggleKeypadBtn"),
@@ -87,9 +86,9 @@ const el = {
   keypadKeys: document.getElementById("keypadKeys"),
   romanKeypadKeys: document.getElementById("romanKeypadKeys"),
   scriptModeGroup: document.getElementById("scriptModeGroup"),
-  originGroup: document.getElementById("originGroup"),
   posFilter: document.getElementById("posFilter"),
   sortOrder: document.getElementById("sortOrder"),
+  includeLoansChk: document.getElementById("includeLoansChk"),
   irregularOnlyChk: document.getElementById("irregularOnlyChk"),
   commonOnlyChk: document.getElementById("commonOnlyChk"),
   resultsCount: document.getElementById("resultsCount"),
@@ -227,8 +226,7 @@ function applyFilters() {
     const entry = state.entries[i];
     const ix = state.searchIndex[i];
 
-    if (state.originFilter === "native" && entry.ln) continue;
-    if (state.originFilter === "loan" && !entry.ln) continue;
+    if (!state.includeLoans && entry.ln) continue;
     if (state.posFilter !== "all" && entry.pg !== state.posFilter) continue;
     if (state.irregularOnly && !ix.hasIrreg) continue;
     if (state.commonOnly && (entry.r || 0) < 3) continue;
@@ -269,7 +267,7 @@ function applyFilters() {
   const hasActiveFilters =
     qInfo.hasQuery ||
     state.scriptMode !== "all" ||
-    state.originFilter !== "all" ||
+    !state.includeLoans ||
     state.posFilter !== "all" ||
     state.irregularOnly ||
     state.commonOnly;
@@ -283,7 +281,7 @@ function updateActiveFilterBadge() {
   if (!el.activeFilterBadge) return;
   let count = 0;
   if (state.scriptMode !== "all") count += 1;
-  if (state.originFilter !== "all") count += 1;
+  if (!state.includeLoans) count += 1;
   if (state.posFilter !== "all") count += 1;
   if (state.irregularOnly) count += 1;
   if (state.commonOnly) count += 1;
@@ -565,7 +563,7 @@ function renderDetail(entry) {
 
   const originBadge = entry.ln
     ? `<span class="badge badge-loan" title="${escapeHtml((entry.lr || []).join("; "))}">Perso-Arabic Loan${entry.lr && entry.lr.length ? ` · ${escapeHtml(entry.lr.join(", "))}` : ""}</span>`
-    : '<span class="badge badge-native">Native Pashto</span>';
+    : "";
 
   const linkedEntry = entry.l ? state.byId.get(entry.l) : null;
   const linkedHtml = linkedEntry
@@ -811,13 +809,8 @@ function bindEvents() {
     applyFilters();
   });
 
-  el.originGroup.addEventListener("click", (ev) => {
-    const btn = ev.target.closest("[data-origin]");
-    if (!btn) return;
-    state.originFilter = btn.dataset.origin;
-    el.originGroup.querySelectorAll(".seg-btn").forEach((b) =>
-      b.classList.toggle("active", b === btn)
-    );
+  el.includeLoansChk.addEventListener("change", () => {
+    state.includeLoans = el.includeLoansChk.checked;
     applyFilters();
   });
 
@@ -846,20 +839,18 @@ function bindEvents() {
     state.query = "";
     el.clearSearchBtn.classList.add("hidden");
     state.scriptMode = "all";
-    state.originFilter = "all";
+    state.includeLoans = true;
     state.posFilter = "all";
     state.sortOrder = "relevance";
     state.irregularOnly = false;
     state.commonOnly = false;
+    el.includeLoansChk.checked = true;
     el.posFilter.value = "all";
     el.sortOrder.value = "relevance";
     el.irregularOnlyChk.checked = false;
     el.commonOnlyChk.checked = false;
     el.scriptModeGroup.querySelectorAll(".seg-btn").forEach((b) =>
       b.classList.toggle("active", b.dataset.script === "all")
-    );
-    el.originGroup.querySelectorAll(".seg-btn").forEach((b) =>
-      b.classList.toggle("active", b.dataset.origin === "all")
     );
     applyFilters();
   });
@@ -963,10 +954,6 @@ async function init() {
     state.byId = new Map(state.entries.map((e) => [e.id, e]));
     state.searchIndex = buildSearchIndex(state.entries);
 
-    const total = data.meta?.total ?? state.entries.length;
-    const loans = data.meta?.loanCount ?? 0;
-    el.datasetMeta.textContent = `${total.toLocaleString()} entries · ${(total - loans).toLocaleString()} native Pashto · ${loans.toLocaleString()} Perso-Arabic loans`;
-
     applyFilters();
 
     const hashMatch = window.location.hash.match(/^#entry=(.+)$/);
@@ -977,7 +964,6 @@ async function init() {
       selectEntry(state.entries[state.filteredIndices[0]].id, false);
     }
   } catch (err) {
-    el.datasetMeta.textContent = "Failed to load dictionary data";
     el.resultsCount.textContent = "Error loading dictionary.json";
     el.resultsList.innerHTML = `<div style="padding:1.25rem;color:var(--accent);">Could not load <code>./data/dictionary.json</code>. Serve this folder via <code>python serve.py</code>. (${escapeHtml(err.message)})</div>`;
   }

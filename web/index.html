@@ -18,8 +18,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">प</span>
         <div>
-          <h1 class="brand-title">पष्तो देवनागरी कोश <span class="brand-sep">·</span> Devanagari Pashto Dictionary</h1>
-          <p class="brand-sub" id="datasetMeta">Loading LingDocs dictionary…</p>
+          <h1 class="brand-title">पष्तो देवनागरी कोश</h1>
         </div>
       </div>
       <div class="header-actions">
@@ -71,17 +70,11 @@
 
       <div class="filter-row" id="filterRow">
         <div class="segmented" role="group" aria-label="Search script mode" id="scriptModeGroup">
-          <button type="button" class="seg-btn active" data-script="all">All Scripts</button>
+          <button type="button" class="seg-btn active" data-script="all">All</button>
           <button type="button" class="seg-btn" data-script="devanagari">Devanagari</button>
           <button type="button" class="seg-btn" data-script="pashto">Pashto</button>
           <button type="button" class="seg-btn" data-script="roman">Roman</button>
           <button type="button" class="seg-btn" data-script="english">English</button>
-        </div>
-
-        <div class="segmented" role="group" aria-label="Word origin filter" id="originGroup">
-          <button type="button" class="seg-btn active" data-origin="all">All Origins</button>
-          <button type="button" class="seg-btn" data-origin="native">Native Pashto</button>
-          <button type="button" class="seg-btn" data-origin="loan">Perso-Arabic Loans</button>
         </div>
 
         <div class="select-filters">
@@ -106,6 +99,10 @@
             <option value="frequency">Sort: Frequency</option>
           </select>
 
+          <label class="chip-toggle" title="Include or exclude detected Perso-Arabic loanwords">
+            <input type="checkbox" id="includeLoansChk" checked />
+            <span>Perso-Arabic Loans</span>
+          </label>
           <label class="chip-toggle">
             <input type="checkbox" id="irregularOnlyChk" />
             <span>Irregular Stems</span>
