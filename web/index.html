@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>पष्तो देवनागरी कोश · Devanagari Pashto Dictionary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,14 +44,17 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Search Devanagari (ख़ुदाय्), Pashto (خدای), Roman (xudāy / pəṣtṓ), or English…  [Press /]"
+            placeholder="Search Devanagari, Pashto, Roman, or English… [/]"
             autocomplete="off"
             spellcheck="false"
           />
           <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">✕</button>
         </div>
         <button type="button" id="toggleKeypadBtn" class="btn btn-secondary" aria-expanded="false" title="Insert Devanagari and Roman special characters">
-          ⌨ ख़ ग़ ā ɣ ə
+          ⌨<span class="keypad-btn-extra"> ख़ ग़ ā ɣ ə</span>
+        </button>
+        <button type="button" id="toggleFiltersBtn" class="btn btn-secondary mobile-filters-btn" aria-expanded="false" aria-controls="filterRow">
+          Filters<span id="activeFilterBadge" class="filter-badge hidden"></span>
         </button>
       </div>
 
@@ -66,7 +69,7 @@
         </div>
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row" id="filterRow">
         <div class="segmented" role="group" aria-label="Search script mode" id="scriptModeGroup">
           <button type="button" class="seg-btn active" data-script="all">All Scripts</button>
           <button type="button" class="seg-btn" data-script="devanagari">Devanagari</button>

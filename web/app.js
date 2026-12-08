@@ -80,6 +80,9 @@ const el = {
   searchInput: document.getElementById("searchInput"),
   clearSearchBtn: document.getElementById("clearSearchBtn"),
   toggleKeypadBtn: document.getElementById("toggleKeypadBtn"),
+  toggleFiltersBtn: document.getElementById("toggleFiltersBtn"),
+  activeFilterBadge: document.getElementById("activeFilterBadge"),
+  filterRow: document.getElementById("filterRow"),
   devanagariKeypad: document.getElementById("devanagariKeypad"),
   keypadKeys: document.getElementById("keypadKeys"),
   romanKeypadKeys: document.getElementById("romanKeypadKeys"),
@@ -271,8 +274,28 @@ function applyFilters() {
     state.irregularOnly ||
     state.commonOnly;
   el.resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+  updateActiveFilterBadge();
 
   renderResultsList();
+}
+
+function updateActiveFilterBadge() {
+  if (!el.activeFilterBadge) return;
+  let count = 0;
+  if (state.scriptMode !== "all") count += 1;
+  if (state.originFilter !== "all") count += 1;
+  if (state.posFilter !== "all") count += 1;
+  if (state.irregularOnly) count += 1;
+  if (state.commonOnly) count += 1;
+  if (state.sortOrder !== "relevance") count += 1;
+
+  if (count > 0) {
+    el.activeFilterBadge.textContent = String(count);
+    el.activeFilterBadge.classList.remove("hidden");
+  } else {
+    el.activeFilterBadge.textContent = "";
+    el.activeFilterBadge.classList.add("hidden");
+  }
 }
 
 function renderResultsList() {
@@ -644,6 +667,13 @@ function selectEntry(id, openMobile = false) {
 
   if (openMobile) {
     el.workspace.classList.add("mobile-detail-open");
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      el.filterRow?.classList.remove("mobile-open");
+      el.toggleFiltersBtn?.setAttribute("aria-expanded", "false");
+      el.devanagariKeypad?.classList.add("hidden");
+      el.toggleKeypadBtn?.setAttribute("aria-expanded", "false");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 }
 
@@ -743,6 +773,9 @@ function bindEvents() {
   el.searchInput.addEventListener("input", () => {
     state.query = el.searchInput.value;
     el.clearSearchBtn.classList.toggle("hidden", !state.query);
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      el.workspace.classList.remove("mobile-detail-open");
+    }
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(applyFilters, 110);
   });
@@ -751,13 +784,21 @@ function bindEvents() {
     el.searchInput.value = "";
     state.query = "";
     el.clearSearchBtn.classList.add("hidden");
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      el.workspace.classList.remove("mobile-detail-open");
+    }
     el.searchInput.focus();
     applyFilters();
   });
 
   el.toggleKeypadBtn.addEventListener("click", () => {
-    const open = el.devanagariKeypad.classList.toggle("hidden");
-    el.toggleKeypadBtn.setAttribute("aria-expanded", String(!open));
+    const isHidden = el.devanagariKeypad.classList.toggle("hidden");
+    el.toggleKeypadBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+
+  el.toggleFiltersBtn?.addEventListener("click", () => {
+    const isOpen = el.filterRow.classList.toggle("mobile-open");
+    el.toggleFiltersBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
   el.scriptModeGroup.addEventListener("click", (ev) => {
